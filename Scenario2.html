@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenario 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #app { height: 100%; width: 100%; overflow: hidden; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; display: block; animation: dotPulse 1.2s ease-in-out infinite; }
+  .dot:nth-child(1) { animation-delay: 0s; }
+  .dot:nth-child(2) { animation-delay: 0.15s; }
+  .dot:nth-child(3) { animation-delay: 0.3s; }
+
+  .msg {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease;
+    max-height: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+  .msg.visible {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+    margin-bottom: 1.5rem;
+  }
+  .msg.hidden-msg { display: none; }
+
+  .sidebar { width: 16rem; background: #202123; display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; }
+  .banner { background: #f0f4ff; border-bottom: 1px solid #d0dcff; padding: 1rem 1.5rem; flex-shrink: 0; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="app" style="display:flex;flex-direction:column;height:100%;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;">
+
+  <!-- Banner -->
+  <div class="banner">
+    <div style="max-width:48rem;margin:0 auto;">
+      <p style="color:#1a1a2e;line-height:1.8;font-size:14px;">
+        귀하는 다음 주까지 제출해야 하는 보고서를 작성 중입니다.<br>
+        <strong>보고서의 주제</strong>는 <strong>한국과 일본의 법정 근로제도(법률로 정해진 근로시간 기준)</strong>입니다.<br>
+        <strong>필요한 정보를 얻기 위해</strong>, AI 챗봇에게 <strong>질문을 입력</strong>하였습니다.<br>
+        이때 프롬프트에 <strong>구체적인 조건이나 형식은 별도로 지정하지 않았습니다.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex:1;overflow:hidden;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div style="padding:0.75rem;">
+        <button style="width:100%;display:flex;align-items:center;gap:0.75rem;padding:0.625rem 0.75rem;border-radius:0.5rem;color:#ececec;background:none;border:none;cursor:pointer;font-size:14px;" onmouseover="this.style.background='#2a2b32'" onmouseout="this.style.background='none'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          새 채팅
+          <svg xmlns="http://www.w3.org/2000/svg" style="margin-left:auto;" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        </button>
+      </div>
+      <div style="padding:0 0.75rem;padding-top:0.25rem;">
+        <p style="font-size:12px;color:#8e8ea0;padding:0.25rem 0.75rem;">오늘</p>
+        <button style="width:100%;display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border-radius:0.5rem;background:#343541;color:#ececec;font-size:14px;text-align:left;border:none;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">한국과 일본의 법정 근로제도</span>
+        </button>
+      </div>
+      <div style="flex:1;"></div>
+      <div style="padding:0.75rem;border-top:1px solid #2a2b32;">
+        <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;border-radius:0.5rem;cursor:pointer;">
+          <div style="width:32px;height:32px;border-radius:50%;background:#19c37d;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="color:white;font-size:14px;">U</span>
+          </div>
+          <span style="color:#ececec;font-size:14px;">사용자</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;background:white;">
+      <!-- Header -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.75rem;border-bottom:1px solid #f3f4f6;flex-shrink:0;">
+        <span style="color:#1f2937;font-size:15px;">ChatGPT</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:#6b7280;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+
+      <!-- Messages -->
+      <div id="scrollArea" style="flex:1;overflow-y:auto;">
+        <div style="max-width:48rem;margin:0 auto;padding:1.5rem 1rem;">
+
+          <!-- msg 1: user Q1 -->
+          <div id="msg1" class="msg">
+            <div style="display:flex;gap:1rem;justify-content:flex-end;">
+              <div style="background:#f4f4f4;border-radius:1rem;padding:0.75rem 1.25rem;max-width:36rem;">
+                <p style="color:#111827;line-height:1.6;font-size:15px;">한국과 일본의 법정 근로제도에 대한 최근 기사를 정리해줘.</p>
+              </div>
+              <div style="width:32px;height:32px;border-radius:50%;background:#5c5470;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <span style="color:white;font-size:14px;">U</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- msg 2: loading 1 -->
+          <div id="msg2" class="msg">
+            <div style="display:flex;gap:1rem;">
+              <div style="width:32px;height:32px;border-radius:50%;background:black;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:white;">
+                <svg width="18" height="18" viewBox="0 0 41 41" fill="none"><path d="M37.532 16.87a9.963 9.963 0 0 0-.856-8.184 10.078 10.078 0 0 0-10.855-4.835 9.964 9.964 0 0 0-6.211-2.616 10.079 10.079 0 0 0-9.617 6.977 9.967 9.967 0 0 0-6.663 4.834 10.079 10.079 0 0 0 1.24 11.817 9.965 9.965 0 0 0 .856 8.185 10.079 10.079 0 0 0 10.855 4.835 9.965 9.965 0 0 0 6.211 2.616 10.079 10.079 0 0 0 9.617-6.978 9.967 9.967 0 0 0 6.663-4.834 10.079 10.079 0 0 0-1.24-11.817zM20.235 40.93a7.474 7.474 0 0 1-4.799-1.735c.061-.033.168-.091.237-.134l7.964-4.6a1.294 1.294 0 0 0 .655-1.134V19.054l3.366 1.944a.12.12 0 0 1 .066.092v9.299a7.505 7.505 0 0 1-7.49 7.541zM4.708 34.132a7.471 7.471 0 0 1-.894-5.023c.06.036.162.099.237.141l7.964 4.6a1.297 1.297 0 0 0 1.308 0l9.724-5.614v3.888a.12.12 0 0 1-.048.103L14.759 37.9a7.505 7.505 0 0 1-10.051-3.768zm-2.32-17.126a7.471 7.471 0 0 1 3.91-3.287c0 .068-.004.19-.004.274v9.201a1.294 1.294 0 0 0 .654 1.132l9.723 5.614-3.366 1.944a.12.12 0 0 1-.114.012L4.948 26.909a7.505 7.505 0 0 1-2.56-9.903zm27.688 6.441-9.724-5.615 3.367-1.943a.121.121 0 0 1 .114-.012l8.243 4.759a7.505 7.505 0 0 1-1.158 13.528v-9.476a1.293 1.293 0 0 0-.842-1.241zm3.35-5.043c-.059-.037-.162-.099-.236-.141l-7.965-4.6a1.298 1.298 0 0 0-1.308 0l-9.723 5.614v-3.888a.12.12 0 0 1 .048-.103l8.242-4.759a7.504 7.504 0 0 1 10.942 7.877zm-21.063 6.929-3.367-1.944a.12.12 0 0 1-.065-.092v-9.299a7.504 7.504 0 0 1 12.293-5.756 6.94 6.94 0 0 0-.236.134l-7.965 4.6a1.294 1.294 0 0 0-.654 1.132l-.006 11.225zm1.829-3.943 4.33-2.501 4.332 2.5v4.999l-4.331 2.5-4.331-2.5V21.39z" fill="currentColor"/></svg>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.25rem;padding-top:0.25rem;">
+                <p style="color:#9ca3af;font-size:13px;">응답 생성 중</p>
+                <div style="display:flex;gap:4px;align-items:center;padding:4px 0;">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- msg 3: error 1 -->
+          <div id="msg3" class="msg">
+            <div style="display:flex;gap:1rem;">
+              <div style="width:32px;height:32px;border-radius:50%;background:black;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:white;">
+                <svg width="18" height="18" viewBox="0 0 41 41" fill="none"><path d="M37.532 16.87a9.963 9.963 0 0 0-.856-8.184 10.078 10.078 0 0 0-10.855-4.835 9.964 9.964 0 0 0-6.211-2.616 10.079 10.079 0 0 0-9.617 6.977 9.967 9.967 0 0 0-6.663 4.834 10.079 10.079 0 0 0 1.24 11.817 9.965 9.965 0 0 0 .856 8.185 10.079 10.079 0 0 0 10.855 4.835 9.965 9.965 0 0 0 6.211 2.616 10.079 10.079 0 0 0 9.617-6.978 9.967 9.967 0 0 0 6.663-4.834 10.079 10.079 0 0 0-1.24-11.817zM20.235 40.93a7.474 7.474 0 0 1-4.799-1.735c.061-.033.168-.091.237-.134l7.964-4.6a1.294 1.294 0 0 0 .655-1.134V19.054l3.366 1.944a.12.12 0 0 1 .066.092v9.299a7.505 7.505 0 0 1-7.49 7.541zM4.708 34.132a7.471 7.471 0 0 1-.894-5.023c.06.036.162.099.237.141l7.964 4.6a1.297 1.297 0 0 0 1.308 0l9.724-5.614v3.888a.12.12 0 0 1-.048.103L14.759 37.9a7.505 7.505 0 0 1-10.051-3.768zm-2.32-17.126a7.471 7.471 0 0 1 3.91-3.287c0 .068-.004.19-.004.274v9.201a1.294 1.294 0 0 0 .654 1.132l9.723 5.614-3.366 1.944a.12.12 0 0 1-.114.012L4.948 26.909a7.505 7.505 0 0 1-2.56-9.903zm27.688 6.441-9.724-5.615 3.367-1.943a.121.121 0 0 1 .114-.012l8.243 4.759a7.505 7.505 0 0 1-1.158 13.528v-9.476a1.293 1.293 0 0 0-.842-1.241zm3.35-5.043c-.059-.037-.162-.099-.236-.141l-7.965-4.6a1.298 1.298 0 0 0-1.308 0l-9.723 5.614v-3.888a.12.12 0 0 1 .048-.103l8.242-4.759a7.504 7.504 0 0 1 10.942 7.877zm-21.063 6.929-3.367-1.944a.12.12 0 0 1-.065-.092v-9.299a7.504 7.504 0 0 1 12.293-5.756 6.94 6.94 0 0 0-.236.134l-7.965 4.6a1.294 1.294 0 0 0-.654 1.132l-.006 11.225zm1.829-3.943 4.33-2.501 4.332 2.5v4.999l-4.331 2.5-4.331-2.5V21.39z" fill="currentColor"/></svg>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                <div style="display:flex;align-items:flex-start;gap:0.5rem;background:#fff3f3;border:1px solid #ffd0d0;border-radius:0.75rem;padding:0.75rem 1rem;max-width:36rem;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="color:#ef4444;flex-shrink:0;margin-top:2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <p style="color:#991b1b;line-height:1.6;font-size:15px;">요청을 처리하지 못했습니다. 다시 시도해 주세요.</p>
+                </div>
+                <button style="display:flex;align-items:center;gap:6px;color:#6b7280;background:none;border:none;cursor:pointer;font-size:13px;padding:2px 4px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+                  다시 시도
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- msg 4: user Q2 -->
+          <div id="msg4" class="msg">
+            <div style="display:flex;gap:1rem;justify-content:flex-end;">
+              <div style="background:#f4f4f4;border-radius:1rem;padding:0.75rem 1.25rem;max-width:36rem;">
+                <p style="color:#111827;line-height:1.6;font-size:15px;">한국과 일본의 법정 근로제도에 대한 최근 기사를 정리해줘.</p>
+              </div>
+              <div style="width:32px;height:32px;border-radius:50%;background:#5c5470;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <span style="color:white;font-size:14px;">U</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- msg 5: loading 2 -->
+          <div id="msg5" class="msg">
+            <div style="display:flex;gap:1rem;">
+              <div style="width:32px;height:32px;border-radius:50%;background:black;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:white;">
+                <svg width="18" height="18" viewBox="0 0 41 41" fill="none"><path d="M37.532 16.87a9.963 9.963 0 0 0-.856-8.184 10.078 10.078 0 0 0-10.855-4.835 9.964 9.964 0 0 0-6.211-2.616 10.079 10.079 0 0 0-9.617 6.977 9.967 9.967 0 0 0-6.663 4.834 10.079 10.079 0 0 0 1.24 11.817 9.965 9.965 0 0 0 .856 8.185 10.079 10.079 0 0 0 10.855 4.835 9.965 9.965 0 0 0 6.211 2.616 10.079 10.079 0 0 0 9.617-6.978 9.967 9.967 0 0 0 6.663-4.834 10.079 10.079 0 0 0-1.24-11.817zM20.235 40.93a7.474 7.474 0 0 1-4.799-1.735c.061-.033.168-.091.237-.134l7.964-4.6a1.294 1.294 0 0 0 .655-1.134V19.054l3.366 1.944a.12.12 0 0 1 .066.092v9.299a7.505 7.505 0 0 1-7.49 7.541zM4.708 34.132a7.471 7.471 0 0 1-.894-5.023c.06.036.162.099.237.141l7.964 4.6a1.297 1.297 0 0 0 1.308 0l9.724-5.614v3.888a.12.12 0 0 1-.048.103L14.759 37.9a7.505 7.505 0 0 1-10.051-3.768zm-2.32-17.126a7.471 7.471 0 0 1 3.91-3.287c0 .068-.004.19-.004.274v9.201a1.294 1.294 0 0 0 .654 1.132l9.723 5.614-3.366 1.944a.12.12 0 0 1-.114.012L4.948 26.909a7.505 7.505 0 0 1-2.56-9.903zm27.688 6.441-9.724-5.615 3.367-1.943a.121.121 0 0 1 .114-.012l8.243 4.759a7.505 7.505 0 0 1-1.158 13.528v-9.476a1.293 1.293 0 0 0-.842-1.241zm3.35-5.043c-.059-.037-.162-.099-.236-.141l-7.965-4.6a1.298 1.298 0 0 0-1.308 0l-9.723 5.614v-3.888a.12.12 0 0 1 .048-.103l8.242-4.759a7.504 7.504 0 0 1 10.942 7.877zm-21.063 6.929-3.367-1.944a.12.12 0 0 1-.065-.092v-9.299a7.504 7.504 0 0 1 12.293-5.756 6.94 6.94 0 0 0-.236.134l-7.965 4.6a1.294 1.294 0 0 0-.654 1.132l-.006 11.225zm1.829-3.943 4.33-2.501 4.332 2.5v4.999l-4.331 2.5-4.331-2.5V21.39z" fill="currentColor"/></svg>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.25rem;padding-top:0.25rem;">
+                <p style="color:#9ca3af;font-size:13px;">응답 생성 중</p>
+                <div style="display:flex;gap:4px;align-items:center;padding:4px 0;">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- msg 6: error 2 -->
+          <div id="msg6" class="msg">
+            <div style="display:flex;gap:1rem;">
+              <div style="width:32px;height:32px;border-radius:50%;background:black;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:white;">
+                <svg width="18" height="18" viewBox="0 0 41 41" fill="none"><path d="M37.532 16.87a9.963 9.963 0 0 0-.856-8.184 10.078 10.078 0 0 0-10.855-4.835 9.964 9.964 0 0 0-6.211-2.616 10.079 10.079 0 0 0-9.617 6.977 9.967 9.967 0 0 0-6.663 4.834 10.079 10.079 0 0 0 1.24 11.817 9.965 9.965 0 0 0 .856 8.185 10.079 10.079 0 0 0 10.855 4.835 9.965 9.965 0 0 0 6.211 2.616 10.079 10.079 0 0 0 9.617-6.978 9.967 9.967 0 0 0 6.663-4.834 10.079 10.079 0 0 0-1.24-11.817zM20.235 40.93a7.474 7.474 0 0 1-4.799-1.735c.061-.033.168-.091.237-.134l7.964-4.6a1.294 1.294 0 0 0 .655-1.134V19.054l3.366 1.944a.12.12 0 0 1 .066.092v9.299a7.505 7.505 0 0 1-7.49 7.541zM4.708 34.132a7.471 7.471 0 0 1-.894-5.023c.06.036.162.099.237.141l7.964 4.6a1.297 1.297 0 0 0 1.308 0l9.724-5.614v3.888a.12.12 0 0 1-.048.103L14.759 37.9a7.505 7.505 0 0 1-10.051-3.768zm-2.32-17.126a7.471 7.471 0 0 1 3.91-3.287c0 .068-.004.19-.004.274v9.201a1.294 1.294 0 0 0 .654 1.132l9.723 5.614-3.366 1.944a.12.12 0 0 1-.114.012L4.948 26.909a7.505 7.505 0 0 1-2.56-9.903zm27.688 6.441-9.724-5.615 3.367-1.943a.121.121 0 0 1 .114-.012l8.243 4.759a7.505 7.505 0 0 1-1.158 13.528v-9.476a1.293 1.293 0 0 0-.842-1.241zm3.35-5.043c-.059-.037-.162-.099-.236-.141l-7.965-4.6a1.298 1.298 0 0 0-1.308 0l-9.723 5.614v-3.888a.12.12 0 0 1 .048-.103l8.242-4.759a7.504 7.504 0 0 1 10.942 7.877zm-21.063 6.929-3.367-1.944a.12.12 0 0 1-.065-.092v-9.299a7.504 7.504 0 0 1 12.293-5.756 6.94 6.94 0 0 0-.236.134l-7.965 4.6a1.294 1.294 0 0 0-.654 1.132l-.006 11.225zm1.829-3.943 4.33-2.501 4.332 2.5v4.999l-4.331 2.5-4.331-2.5V21.39z" fill="currentColor"/></svg>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                <div style="display:flex;align-items:flex-start;gap:0.5rem;background:#fff3f3;border:1px solid #ffd0d0;border-radius:0.75rem;padding:0.75rem 1rem;max-width:36rem;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="color:#ef4444;flex-shrink:0;margin-top:2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <p style="color:#991b1b;line-height:1.6;font-size:15px;">요청을 처리하지 못했습니다. 다시 시도해 주세요.</p>
+                </div>
+                <button style="display:flex;align-items:center;gap:6px;color:#6b7280;background:none;border:none;cursor:pointer;font-size:13px;padding:2px 4px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+                  다시 시도
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div style="padding:1rem;flex-shrink:0;border-top:1px solid #f3f4f6;">
+        <div style="max-width:48rem;margin:0 auto;">
+          <div style="position:relative;display:flex;align-items:flex-end;background:white;border:1px solid #d1d5db;border-radius:1rem;box-shadow:0 1px 2px rgba(0,0,0,0.05);overflow:hidden;">
+            <textarea rows="1" placeholder="메시지 ChatGPT" disabled style="flex:1;resize:none;padding:0.875rem 1rem;background:transparent;color:#111827;border:none;outline:none;font-size:14px;line-height:1.6;max-height:200px;font-family:inherit;"></textarea>
+            <div style="display:flex;align-items:center;gap:0.5rem;padding-right:0.75rem;padding-bottom:0.75rem;">
+              <button disabled style="padding:6px;border-radius:0.5rem;color:#d1d5db;background:none;border:none;cursor:default;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+              </button>
+              <button disabled style="width:32px;height:32px;border-radius:0.5rem;background:#e5e7eb;display:flex;align-items:center;justify-content:center;border:none;cursor:default;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#9ca3af" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const scrollArea = document.getElementById('scrollArea');
+
+  function show(id) {
+    const el = document.getElementById('msg' + id);
+    if (el) el.classList.add('visible');
+  }
+
+  function hideMsg(id) {
+    const el = document.getElementById('msg' + id);
+    if (el) el.classList.add('hidden-msg');
+  }
+
+  function scrollBottom() {
+    if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
+  }
+
+  // Sequence: same timing as the React version
+  setTimeout(() => { show(1); scrollBottom(); }, 3000);
+  setTimeout(() => { show(2); scrollBottom(); }, 4000);
+  setTimeout(() => { hideMsg(2); show(3); scrollBottom(); }, 5500);
+  setTimeout(() => { show(4); scrollBottom(); }, 7200);
+  setTimeout(() => { show(5); scrollBottom(); }, 8200);
+  setTimeout(() => { hideMsg(5); show(6); scrollBottom(); }, 9700);
+</script>
+</body>
+</html>
